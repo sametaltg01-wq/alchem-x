@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JournalIndex } from "@/components/site/JournalList";
 import { getArticleCategories, getArticles } from "@/lib/queries";
-
+export const dynamic = 'force-dynamic';
 export async function generateStaticParams() {
   return (await getArticleCategories()).map((c) => ({ kategori: c.slug }));
 }
